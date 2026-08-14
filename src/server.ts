@@ -15,8 +15,13 @@ const positiveInteger = z
   .regex(/^[1-9]\d*$/, 'Use a positive decimal integer in base units');
 const address = z.string().regex(/^0x[a-fA-F0-9]{40}$/, 'Use an EVM address');
 const hash = z.string().regex(/^0x[a-fA-F0-9]{64}$/, 'Use a transaction hash');
-const depositId = z.string().min(3);
-const payee = z.union([z.string().min(1), z.record(z.unknown())]);
+const depositId = z
+  .string()
+  .regex(/^0x[a-fA-F0-9]{40}_[0-9]+$/, 'Use a composite Peer deposit id');
+const payee = z.union([
+  z.string().min(1),
+  z.object({ offchainId: z.string().min(1) }).passthrough(),
+]);
 const receiveLeg = z.union([
   z.object({
     platform: z.string().min(1),
@@ -37,7 +42,7 @@ export function createPeerCashServer(
   const client = getCashClient(config);
   const server = new McpServer({
     name: 'peer-cash',
-    version: '0.1.0',
+    version: '0.1.2',
   });
 
   server.registerTool(

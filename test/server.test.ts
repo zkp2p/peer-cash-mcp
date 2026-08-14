@@ -1,7 +1,7 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import type { CashClient } from '@zkp2p/cash';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createPeerCashServer } from '../src/server.js';
 
@@ -55,5 +55,48 @@ describe('Peer Cash MCP server', () => {
         platforms: ['venmo'],
       },
     });
+  });
+
+  it('rejects malformed deposit ids and structured payees before SDK calls', async () => {
+    const order = vi.fn();
+    const prepare = vi.fn();
+    const cash = {
+      order,
+      prepare,
+    } as unknown as CashClient;
+    const server = createPeerCashServer({ client: cash });
+    const client = new Client({ name: 'peer-cash-test', version: '1.0.0' });
+    const [clientTransport, serverTransport] =
+      InMemoryTransport.createLinkedPair();
+    await Promise.all([
+      server.connect(serverTransport),
+      client.connect(clientTransport),
+    ]);
+    close.push(
+      () => client.close(),
+      () => server.close(),
+    );
+
+    await expect(
+      client.callTool({
+        name: 'peer_cash_order',
+        arguments: { depositId: 'not-a-deposit-id' },
+      }),
+    ).resolves.toMatchObject({ isError: true });
+    await expect(
+      client.callTool({
+        name: 'peer_cash_prepare',
+        arguments: {
+          amount: '1000000',
+          receive: {
+            platform: 'wise',
+            currency: 'USD',
+            payee: {},
+          },
+        },
+      }),
+    ).resolves.toMatchObject({ isError: true });
+    expect(order).not.toHaveBeenCalled();
+    expect(prepare).not.toHaveBeenCalled();
   });
 });

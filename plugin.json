@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "peer-cash",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Cash out Base USDC to fiat with a portable Agent Skill and custody-separated MCP tools.",
   "author": {
     "name": "Peer",

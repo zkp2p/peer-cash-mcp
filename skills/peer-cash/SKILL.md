@@ -30,13 +30,13 @@ Cash out Base USDC through Peer Cash, compare supported fiat payout rails, and m
 For Hermes, invoke this through the `terminal` tool, then restart the session so the new MCP toolset is loaded:
 
 ```bash
-hermes mcp add peer-cash --command npx --args -y peer-cash-mcp@0.1.1
+hermes mcp add peer-cash --command npx --args -y peer-cash-mcp@0.1.2
 ```
 
 For OpenClaw:
 
 ```bash
-openclaw mcp add peer-cash --command npx --arg -y --arg peer-cash-mcp@0.1.1
+openclaw mcp add peer-cash --command npx --arg -y --arg peer-cash-mcp@0.1.2
 ```
 
 Do not overwrite an existing `peer-cash` definition without inspecting it and getting operator approval.

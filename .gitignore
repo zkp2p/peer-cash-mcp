@@ -2,3 +2,5 @@ node_modules/
 dist/
 .env
 *.tgz
+firebase-debug.log
+pglite-debug.log
