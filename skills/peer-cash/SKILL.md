@@ -1,37 +1,11 @@
 ---
 name: peer-cash
-description: Cash out Base USDC to fiat with custody-separated tools.
-version: 1.0.1
-author: Andrew Wilkinson (ADWilkinson)
+description: Cash out Base USDC to fiat with custody-separated MCP tools. Use when a user needs live payout rails, an oracle estimate, unsigned cash-out transactions, order tracking, withdrawal, top-up, or safe recovery from an uncertain transaction outcome.
 license: MIT
-prerequisites:
-  commands: [npx]
+compatibility: Requires Node.js 22 or newer, npx, and network access to Base plus Peer services.
 metadata:
-  hermes:
-    tags: [payments, USDC, Base, fiat, MCP]
-    related_skills: [evm]
-    requires_toolsets: [terminal]
-  openclaw:
-    requires:
-      bins:
-        - npx
-    envVars:
-      - name: PEER_CASH_ENVIRONMENT
-        required: false
-        description: Peer Cash environment. Defaults to production.
-      - name: PEER_CASH_RPC_URL
-        required: false
-        description: Custom Base RPC URL for reads and receipt finalization.
-      - name: PEER_CASH_API_KEY
-        required: false
-        description: Curator API key when the selected environment requires one.
-      - name: PEER_CASH_REFERRAL_CODE
-        required: false
-        description: Six-character Peer integration referral code.
-      - name: PEER_CASH_REFERRER
-        required: false
-        description: Analytics-only ERC-8021 attribution code.
-    homepage: https://github.com/zkp2p/peer-cash-mcp
+  author: Andrew Wilkinson (ADWilkinson)
+  version: '1.0.2'
 ---
 
 # Peer Cash Skill
@@ -56,13 +30,13 @@ Cash out Base USDC through Peer Cash, compare supported fiat payout rails, and m
 For Hermes, invoke this through the `terminal` tool, then restart the session so the new MCP toolset is loaded:
 
 ```bash
-hermes mcp add peer-cash --command npx --args -y peer-cash-mcp@0.1.0
+hermes mcp add peer-cash --command npx --args -y peer-cash-mcp@0.1.1
 ```
 
 For OpenClaw:
 
 ```bash
-openclaw mcp add peer-cash --command npx --arg -y --arg peer-cash-mcp@0.1.0
+openclaw mcp add peer-cash --command npx --arg -y --arg peer-cash-mcp@0.1.1
 ```
 
 Do not overwrite an existing `peer-cash` definition without inspecting it and getting operator approval.

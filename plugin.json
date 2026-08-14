@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "peer-cash",
+  "version": "0.1.1",
+  "description": "Cash out Base USDC to fiat with a portable Agent Skill and custody-separated MCP tools.",
+  "author": {
+    "name": "Peer",
+    "url": "https://peer.xyz"
+  },
+  "homepage": "https://github.com/zkp2p/peer-cash-mcp#readme",
+  "repository": "https://github.com/zkp2p/peer-cash-mcp",
+  "license": "MIT",
+  "keywords": ["payments", "offramp", "usdc", "base", "mcp", "agent-skills"]
+}

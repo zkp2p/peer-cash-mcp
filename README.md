@@ -4,6 +4,8 @@ An MCP server for agents that need to cash out Base USDC through [Peer Cash](htt
 
 The server never accepts private keys or submits transactions. Write tools return unsigned Base transactions for the host wallet to review, approve, sign, and confirm.
 
+The repository is also an [Agent Plugins 1.0](https://agent-plugins.org/specification) package. `plugin.json` identifies the package, `skills/peer-cash/SKILL.md` provides the portable workflow, and `mcp.json` starts the published server without embedding credentials.
+
 ## Run
 
 ```json
@@ -48,3 +50,9 @@ bun run ci
 ```
 
 Requires Node.js 22 or newer.
+
+Validate the portable package separately from the server test suite:
+
+```bash
+npx skills-ref validate skills/peer-cash
+```

@@ -1,6 +1,6 @@
 {
   "name": "peer-cash-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for preparing and tracking Peer Cash Base USDC cash-outs",
   "license": "MIT",
   "type": "module",
@@ -14,6 +14,10 @@
   "types": "dist/index.d.ts",
   "files": [
     "dist",
+    "plugin.json",
+    "mcp.json",
+    "skills",
+    "server.json",
     "README.md",
     "LICENSE"
   ],
