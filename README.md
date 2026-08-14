@@ -11,7 +11,7 @@ The server never accepts private keys or submits transactions. Write tools retur
   "mcpServers": {
     "peer-cash": {
       "command": "npx",
-      "args": ["-y", "@zkp2p/mcp-peer-cash"]
+      "args": ["-y", "peer-cash-mcp"]
     }
   }
 }

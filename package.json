@@ -1,5 +1,5 @@
 {
-  "name": "@zkp2p/mcp-peer-cash",
+  "name": "peer-cash-mcp",
   "version": "0.1.0",
   "description": "MCP server for preparing and tracking Peer Cash Base USDC cash-outs",
   "license": "MIT",
