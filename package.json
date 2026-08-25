@@ -27,12 +27,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zkp2p/peer-cash-mcp.git"
+    "url": "git+https://github.com/zkp2p/peer-cli.git"
   },
   "bugs": {
-    "url": "https://github.com/zkp2p/peer-cash-mcp/issues"
+    "url": "https://github.com/zkp2p/peer-cli/issues"
   },
-  "homepage": "https://github.com/zkp2p/peer-cash-mcp#readme",
+  "homepage": "https://agents.peer.xyz/docs/reference/peer-cash",
   "keywords": [
     "mcp",
     "model-context-protocol",

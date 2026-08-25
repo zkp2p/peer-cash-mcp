@@ -3,7 +3,7 @@
   "name": "io.github.zkp2p/peer-cash",
   "description": "MCP server for preparing and tracking Peer Cash Base USDC cash-outs",
   "repository": {
-    "url": "https://github.com/zkp2p/peer-cash-mcp",
+    "url": "https://github.com/zkp2p/peer-cli",
     "source": "github"
   },
   "version": "0.1.2",
